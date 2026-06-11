@@ -1,0 +1,383 @@
+/* goTABb UI Simulator CSS Custom Styles */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+:root {
+    --primary: #090a0f;
+    --primary-container: #18181b;
+    --secondary: #885200;
+    --secondary-container: #BA7517;
+    --background: #f9f9f7;
+    --surface: #ffffff;
+    --text-on-bg: #1a1c1b;
+    --text-muted: #6f7a74;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0d0e12;
+    color: #e2e3e1;
+    overflow-x: hidden;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Simulator Grid Backdrop */
+.simulator-grid {
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(15, 110, 86, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(186, 117, 23, 0.05) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px;
+}
+
+/* Glassmorphism containers */
+.glass-panel {
+    background: rgba(22, 24, 30, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Phone Bezel Emulator */
+.phone-container {
+    width: 375px;
+    height: 812px;
+    border-radius: 48px;
+    box-shadow: 
+        0 0 0 12px #1e2022, 
+        0 0 0 13px #2f3133, 
+        0 20px 40px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+    background: var(--background);
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 30px;
+    background: #1e2022;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    z-index: 50;
+}
+
+.phone-home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 100px;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.phone-container.dark-mode .phone-home-indicator {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Animations & Transitions */
+@keyframes bgGradientPulse {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.bg-animated-gradient {
+    background-color: #000000;
+}
+
+@keyframes fadeInUpSmooth {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUpSmooth 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+
+@keyframes floatAmbient {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.ambient-float {
+    animation: floatAmbient 4s ease-in-out infinite;
+}
+
+/* Pulsing Dots for typing indicator */
+@keyframes bounceTyping {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.dot-typing {
+    animation: bounceTyping 1.2s infinite ease-in-out;
+}
+.dot-typing:nth-child(2) { animation-delay: 0.2s; }
+.dot-typing:nth-child(3) { animation-delay: 0.4s; }
+
+/* Radar Ambient Pulse */
+@keyframes radarPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(3.5); opacity: 0; }
+}
+
+.radar-wave {
+    animation: radarPulse 2s infinite cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+/* Slide Transition Styles */
+.slide-in {
+    animation: slideInFromRight 0.35s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+@keyframes slideInFromRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+/* Font Classes to ensure consistency with PRD design system */
+.font-serif-title {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.text-primary-tab {
+    color: var(--primary-container);
+}
+
+.text-amber-tab {
+    color: var(--secondary-container);
+}
+
+/* Map Simulation Layout */
+.map-sim-bg {
+    background-color: #e5e9f0;
+    background-image: 
+        radial-gradient(rgba(0,0,0,0.08) 12%, transparent 12%),
+        radial-gradient(rgba(0,0,0,0.08) 12%, transparent 12%);
+    background-size: 15px 15px;
+    background-position: 0 0, 7.5px 7.5px;
+    position: relative;
+}
+
+.map-road {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+}
+
+/* Responsive Shell Hiding on Mobile */
+@media (max-width: 767px) {
+    .simulator-shell-layout {
+        display: none !important;
+    }
+    .simulator-emulator-wrap {
+        padding: 0px !important;
+    }
+    .phone-container {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+    }
+    .phone-notch {
+        display: none !important;
+    }
+}
+
+/* Radar Scanning rotation animation */
+@keyframes radarRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.radar-scanner {
+    background: conic-gradient(from 0deg, rgba(24, 24, 27, 0.4) 0%, rgba(24, 24, 27, 0) 50%, rgba(24, 24, 27, 0) 100%);
+    animation: radarRotate 3s linear infinite;
+    transform-origin: center;
+}
+
+/* ==========================================================================
+   Splash & Onboarding Micro-Animations
+   ========================================================================== */
+
+.bg-animated-gradient {
+    background-color: #000000;
+}
+
+/* Logo scale-in with spring elastic bounce */
+@keyframes logoScaleIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    55% {
+        opacity: 0.9;
+        transform: scale(1.08);
+    }
+    75% {
+        transform: scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.logo-bounce-in {
+    position: relative;
+    animation: logoScaleIn 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transform-origin: center;
+    mix-blend-mode: screen;
+}
+
+/* Subtle breathing glow behind logo */
+@keyframes logoGlowBreath {
+    0% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+    100% {
+        opacity: 0.65;
+        transform: scale(1.15);
+    }
+}
+.logo-bounce-in::before {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(186, 117, 23, 0.22) 0%, rgba(186, 117, 23, 0.04) 55%, transparent 75%);
+    border-radius: 50%;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: logoGlowBreath 3.5s ease-in-out infinite alternate;
+}
+
+/* Ken burns visual slow zoom for onboarding illustrations */
+@keyframes imageZoomIn {
+    0% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1.09);
+    }
+}
+.zoom-in-active img {
+    animation: imageZoomIn 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite alternate;
+}
+
+/* Sleek details card slide-up from bottom */
+@keyframes cardSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(65px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.card-slide-up {
+    animation: cardSlideUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* Staggered element fade-in-up */
+@keyframes textFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-text-stagger {
+    opacity: 0;
+    animation: textFadeInUp 0.75s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* Active page indicator dot stretching */
+@keyframes activeDotStretch {
+    0% {
+        width: 6px;
+    }
+    100% {
+        width: 24px;
+    }
+}
+.active-dot-pill {
+    animation: activeDotStretch 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Premium screen transition: push slide-and-scale */
+@keyframes slideInFromRight {
+    0% {
+        transform: translateX(25%) scale(0.97);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+.slide-in {
+    animation: slideInFromRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Interactive click feedback class */
+.btn-press-scale {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+.btn-press-scale:active {
+    transform: scale(0.92);
+}

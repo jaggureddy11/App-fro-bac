@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>goTABb - High Fidelity UI Simulator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#090a0f',
+                        'primary-container': '#18181b',
+                        secondary: '#885200',
+                        'secondary-container': '#BA7517',
+                        background: '#f9f9f7',
+                        surface: '#ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Google Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#0b0c10] text-[#e2e3e1] min-h-screen flex flex-col font-sans select-none simulator-grid">
+
+    <!-- Top Dashboard Header Bar -->
+    <header class="glass-panel px-6 py-4 flex items-center justify-between border-b border-white/5 z-40 simulator-shell-layout">
+        <div class="flex items-center space-x-3">
+            <span class="bg-[#18181b]/20 p-2 rounded-lg border border-[#18181b]/30 flex items-center">
+                <span class="material-symbols-outlined text-[#18181b] text-2xl font-bold">domain</span>
+            </span>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight flex items-baseline">
+                    <span class="font-serif-title font-normal text-white">go</span>
+                    <span class="font-bold text-[#BA7517] tracking-tighter">TAB</span>
+                    <span class="font-bold text-white tracking-tighter">b</span>
+                    <span class="text-xs text-[#18181b] font-semibold ml-2 bg-[#18181b]/10 px-2 py-0.5 rounded-full">UI Simulator</span>
+                </h1>
+                <p class="text-[10px] text-gray-500">Interactive User Journey & Live Dude Inspection Prototype</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 text-xs">
+            <div class="flex items-center space-x-1.5 text-gray-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/5">
+                <span class="w-2 h-2 rounded-full bg-[#18181b] animate-pulse"></span>
+                <span>Active Prototype Mode</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Simulator Workspace -->
+    <main class="flex-1 flex overflow-hidden relative">
+
+        <!-- LEFT PANEL: Screen Navigation Controller (300px) -->
+        <aside class="w-[300px] border-r border-white/5 bg-[#0f1015]/60 overflow-y-auto flex flex-col justify-between simulator-shell-layout p-4 z-20">
+            <div class="space-y-6">
+                <!-- Group 1: Onboarding & Auth -->
+                <div>
+                    <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3 flex items-center">
+                        <span class="material-symbols-outlined text-[14px] mr-1.5">login</span> Onboarding & Auth
+                    </h2>
+                    <div class="space-y-1">
+                        <button data-target="splash" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>1. Splash / Welcome</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="onboarding1" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>2. Onboarding Slide 1</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="onboarding2" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>3. Onboarding Slide 2</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="onboarding3" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>4. Onboarding Slide 3</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="otpInput" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>5. Mobile OTP Input</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="otpVerify" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>6. OTP Verification</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="otpSuccess" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>7. Verification Success</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="profileSetup" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>8. Profile Quick Setup</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 2: Discovery -->
+                <div>
+                    <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3 flex items-center">
+                        <span class="material-symbols-outlined text-[14px] mr-1.5">search</span> Stay Discovery
+                    </h2>
+                    <div class="space-y-1">
+                        <button data-target="home" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>9. Home Dashboard</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="locationSelector" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>9b. Select Location & Map Pin</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="filters" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>10. Filters Bottom Sheet</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="searchResults" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>11. Search Results List</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="propertyDetail" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>12. Property details</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 3: Bounty Wizard -->
+                <div>
+                    <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3 flex items-center">
+                        <span class="material-symbols-outlined text-[14px] mr-1.5">assignment</span> Post Bounty Wizard
+                    </h2>
+                    <div class="space-y-1">
+                        <button data-target="bountyStep1" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>13. Wizard: Step 1 (Loc)</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountyStep2" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>14. Wizard: Step 2 (Pref)</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountyStep3" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>15. Wizard: Step 3 (Time)</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountyStep4" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>16. Wizard: Step 4 (Fee)</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountyStep5" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>17. Wizard: Step 5 (Review)</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountySuccess" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>18. Bounty Success Screen</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 4: Tracking & Verification -->
+                <div>
+                    <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3 flex items-center">
+                        <span class="material-symbols-outlined text-[14px] mr-1.5">explore</span> Tracking & Reports
+                    </h2>
+                    <div class="space-y-1">
+                        <button data-target="bountyWaiting" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>19. Assigning Dude</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountyTracking" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>20. Live Tracking Map</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="dudeReport" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>21. Verified Dude Report</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="bountyApproval" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>22. Approval Checklist</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="dispute" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>23. Dispute Stay Form</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 5: Chats & Profile -->
+                <div>
+                    <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3 flex items-center">
+                        <span class="material-symbols-outlined text-[14px] mr-1.5">chat_bubble</span> Chat & Management
+                    </h2>
+                    <div class="space-y-1">
+                        <button data-target="chat" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>24. Live Chat with Rahul</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="messagesList" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>25. Chats / Messages Inbox</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="profileEdit" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>26. Edit Profile Settings</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="savedStays" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>27. Saved Stays List</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                        <button data-target="notifications" class="control-btn w-full text-left px-3 py-2 text-[12px] rounded-lg transition-colors flex items-center justify-between text-gray-400 hover:bg-white/5">
+                            <span>28. Notification Center</span>
+                            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-4 border-t border-white/5 text-[10px] text-gray-600 text-center">
+                Built for Apple Mac & Chrome. v1.0.0
+            </div>
+        </aside>
+
+        <!-- CENTER PANEL: Interactive Mobile Emulator -->
+        <section class="flex-1 flex items-center justify-center p-6 bg-[#090a0d] z-10 relative simulator-emulator-wrap">
+            
+            <div class="phone-container">
+                <!-- Bezel Notch -->
+                <div class="phone-notch"></div>
+                <!-- Bezel Home Indicator -->
+                <div class="phone-home-indicator"></div>
+
+                <!-- SCREEN: Splash Screen (New Branding) -->
+                <div data-screen="splash" class="phone-screen bg-animated-gradient flex flex-col justify-between p-6 text-center text-white">
+                    <div class="my-auto flex flex-col items-center">
+                        <div class="mb-4 w-28 h-28 flex items-center justify-center logo-bounce-in">
+                            <img src="logo.jpg" class="w-full h-full object-contain" style="filter: invert(1); mix-blend-mode: screen;" alt="goTABb Logo">
+                        </div>
+                        <div class="mb-2 animate-text-stagger" style="animation-delay: 250ms;">
+                            <h1 class="text-3xl tracking-tight font-serif-title flex items-baseline justify-center">
+                                <span class="font-light text-[2rem] text-white">go</span>
+                                <span class="font-bold text-[2.6rem] text-[#BA7517] tracking-tighter">TAB</span>
+                                <span class="font-bold text-[2.6rem] text-white tracking-tighter">b</span>
+                            </h1>
+                        </div>
+                        <p class="text-[13px] text-white/80 max-w-[220px] animate-text-stagger" style="animation-delay: 450ms;">Find your perfect stay. Without leaving home.</p>
+                    </div>
+                    <div class="text-[10px] opacity-75 font-mono animate-text-stagger" style="animation-delay: 650ms;">goTABb v1.0.0</div>
+                </div>
+
+                <!-- SCREEN: Onboarding Slide 1 -->
+                <div data-screen="onboarding1" class="phone-screen bg-background text-gray-800 flex flex-col justify-between hidden">
+                    <!-- Top Illustration -->
+                    <div class="h-[55%] w-full relative bg-white flex items-center justify-center zoom-in-active overflow-hidden">
+                        <img src="onboarding1_man.png" class="w-full h-full object-contain p-4" alt="City Skyline">
+                        <!-- Stylized Floating Overlay Logo -->
+                        <div class="absolute top-8 left-6 font-serif-title text-xl text-gray-900 drop-shadow-sm">
+                            <span>go</span><span class="text-[#BA7517] font-bold">TAB</span><span>b</span>
+                        </div>
+                    </div>
+                    <!-- Details Card -->
+                    <div class="h-[45%] bg-white rounded-t-[32px] -mt-8 relative z-10 p-6 flex flex-col justify-between shadow-[0_-8px_24px_rgba(0,0,0,0.05)] card-slide-up">
+                        <div class="space-y-3">
+                            <h2 class="font-serif-title text-2xl text-gray-900 leading-tight animate-text-stagger" style="animation-delay: 150ms;">Moving to a new city?</h2>
+                            <p class="text-[14px] text-gray-500 leading-relaxed animate-text-stagger" style="animation-delay: 300ms;">Finding your perfect stay takes days of travel and dozens of visits. We fix that.</p>
+                        </div>
+                        <!-- Onboarding Nav Row -->
+                        <div class="flex items-center justify-between pb-2 animate-text-stagger" style="animation-delay: 450ms;">
+                            <button onclick="goToScreen('otpInput')" class="text-xs text-gray-400 hover:text-[#18181b] font-medium btn-press-scale">Skip</button>
+                            <div class="flex space-x-1.5 items-center">
+                                <span class="h-1.5 rounded-full bg-[#18181b] active-dot-pill"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200"></span>
+                            </div>
+                            <button onclick="goToScreen('onboarding2')" class="bg-[#18181b] text-white w-9 h-9 rounded-full flex items-center justify-center hover:opacity-90 btn-press-scale"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Onboarding Slide 2 -->
+                <div data-screen="onboarding2" class="phone-screen bg-background text-gray-800 flex flex-col justify-between hidden">
+                    <div class="h-[55%] w-full relative bg-white flex items-center justify-center zoom-in-active overflow-hidden">
+                        <img src="onboarding2_woman.png" class="w-full h-full object-contain p-4" alt="Woman looking at phone">
+                        <div class="absolute top-8 left-6 font-serif-title text-xl text-gray-900 drop-shadow-sm">
+                            <span>go</span><span class="text-[#BA7517] font-bold">TAB</span><span>b</span>
+                        </div>
+                    </div>
+                    <div class="h-[45%] bg-white rounded-t-[32px] -mt-8 relative z-10 p-6 flex flex-col justify-between shadow-[0_-8px_24px_rgba(0,0,0,0.05)] card-slide-up">
+                        <div class="space-y-3">
+                            <h2 class="font-serif-title text-2xl text-gray-900 leading-tight animate-text-stagger" style="animation-delay: 150ms;">Hand-selected stays, verified.</h2>
+                            <p class="text-[14px] text-gray-500 leading-relaxed animate-text-stagger" style="animation-delay: 300ms;">Browse authentic, checked PG rooms and independent flats. Zero fake broker listings.</p>
+                        </div>
+                        <div class="flex items-center justify-between pb-2 animate-text-stagger" style="animation-delay: 450ms;">
+                            <button onclick="goToScreen('otpInput')" class="text-xs text-gray-400 hover:text-[#18181b] font-medium btn-press-scale">Skip</button>
+                            <div class="flex space-x-1.5 items-center">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200"></span>
+                                <span class="h-1.5 rounded-full bg-[#18181b] active-dot-pill"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200"></span>
+                            </div>
+                            <button onclick="goToScreen('onboarding3')" class="bg-[#18181b] text-white w-9 h-9 rounded-full flex items-center justify-center hover:opacity-90 btn-press-scale"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Onboarding Slide 3 -->
+                <div data-screen="onboarding3" class="phone-screen bg-background text-gray-800 flex flex-col justify-between hidden">
+                    <div class="h-[55%] w-full relative bg-black flex items-center justify-center zoom-in-active overflow-hidden">
+                        <img src="dude.jpg" class="w-full h-full object-cover object-top" alt="Dude Representative">
+                        <div class="absolute inset-0 bg-[#18181b]/10 mix-blend-multiply"></div>
+                        <div class="absolute top-8 left-6 font-serif-title text-xl text-white drop-shadow-md">
+                            <span>go</span><span class="text-[#BA7517] font-bold">TAB</span><span>b</span>
+                        </div>
+                    </div>
+                    <div class="h-[45%] bg-white rounded-t-[32px] -mt-8 relative z-10 p-6 flex flex-col justify-between shadow-[0_-8px_24px_rgba(0,0,0,0.05)] card-slide-up">
+                        <div class="space-y-3">
+                            <h2 class="font-serif-title text-2xl text-gray-900 leading-tight animate-text-stagger" style="animation-delay: 150ms;">Meet your personal Dude.</h2>
+                            <p class="text-[14px] text-gray-500 leading-relaxed animate-text-stagger" style="animation-delay: 300ms;">Hire verified local Dudes who visit the property, checklist everything, and stream live video.</p>
+                        </div>
+                        <div class="flex items-center justify-between pb-2 animate-text-stagger" style="animation-delay: 450ms;">
+                            <button onclick="goToScreen('otpInput')" class="text-xs text-gray-400 hover:text-[#18181b] font-medium btn-press-scale">Skip</button>
+                            <div class="flex space-x-1.5 items-center">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200"></span>
+                                <span class="h-1.5 rounded-full bg-[#18181b] active-dot-pill"></span>
+                            </div>
+                            <button onclick="goToScreen('otpInput')" class="bg-[#18181b] text-white px-4 py-2 rounded-full text-xs font-semibold hover:opacity-90 btn-press-scale">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Mobile OTP Input -->
+                <div data-screen="otpInput" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('onboarding3')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 1 of 2</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-bold tracking-tight text-gray-900">Verify your Number</h2>
+                            <p class="text-xs text-gray-500">We will send a 4-digit code to verify your phone number and link your profile.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Phone Number</label>
+                                <div class="flex border border-gray-200 rounded-xl overflow-hidden focus-within:border-[#18181b] transition-colors">
+                                    <span class="bg-gray-50 px-4 py-3 text-sm text-gray-500 border-r border-gray-100 font-bold">+91</span>
+                                    <input type="tel" id="phone-input" placeholder="98765 43210" class="flex-1 px-4 py-3 text-sm border-0 focus:ring-0 font-bold tracking-wide" value="9876543210">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="sendOTP()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all active:scale-98 shadow-sm">Send Verification Code</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: OTP Verification -->
+                <div data-screen="otpVerify" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('otpInput')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 2 of 2</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-bold tracking-tight text-gray-900">Enter OTP Code</h2>
+                            <p class="text-xs text-gray-500">Enter the verification code sent to +91 98765 43210</p>
+                        </div>
+                        <!-- 6 Digit Input -->
+                        <div class="flex justify-between px-2 space-x-1.5" id="otp-inputs-container">
+                            <input type="text" maxlength="1" class="w-10 h-10 border-2 border-gray-200 focus:border-[#18181b] text-center font-bold text-lg rounded-xl focus:ring-0" value="" data-index="0">
+                            <input type="text" maxlength="1" class="w-10 h-10 border-2 border-gray-200 focus:border-[#18181b] text-center font-bold text-lg rounded-xl focus:ring-0" value="" data-index="1">
+                            <input type="text" maxlength="1" class="w-10 h-10 border-2 border-gray-200 focus:border-[#18181b] text-center font-bold text-lg rounded-xl focus:ring-0" value="" data-index="2">
+                            <input type="text" maxlength="1" class="w-10 h-10 border-2 border-gray-200 focus:border-[#18181b] text-center font-bold text-lg rounded-xl focus:ring-0" value="" data-index="3">
+                            <input type="text" maxlength="1" class="w-10 h-10 border-2 border-gray-200 focus:border-[#18181b] text-center font-bold text-lg rounded-xl focus:ring-0" value="" data-index="4">
+                            <input type="text" maxlength="1" class="w-10 h-10 border-2 border-gray-200 focus:border-[#18181b] text-center font-bold text-lg rounded-xl focus:ring-0" value="" data-index="5">
+                        </div>
+                        <p class="text-center text-xs text-gray-400">Resend code in <span class="text-[#BA7517] font-semibold">00:45</span></p>
+                    </div>
+                    <div>
+                        <button onclick="verifyOTP()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all active:scale-98 shadow-sm">Verify & Login</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: OTP Success -->
+                <div data-screen="otpSuccess" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="my-auto flex flex-col items-center text-center space-y-6">
+                        <span class="w-20 h-20 rounded-full bg-[#18181b]/10 flex items-center justify-center text-[#18181b] animate-pulse">
+                            <span class="material-symbols-outlined text-[44px] font-bold">verified_user</span>
+                        </span>
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-bold tracking-tight text-gray-900">Number Verified!</h2>
+                            <p class="text-xs text-gray-500 max-w-[240px]">Your account has been linked successfully. Let's set up your profile.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="handleOTPContinue()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Continue</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Profile Quick Setup -->
+                <div data-screen="profileSetup" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-bold tracking-tight text-gray-900">Quick Profile Setup</h2>
+                            <p class="text-xs text-gray-500">Customize your relocation experience on goTABb</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Full Name</label>
+                                <input type="text" id="profile-name" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#18181b] focus:ring-0 text-sm font-semibold" value="Abhishek Kumar">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">I am relocating as a</label>
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 py-3 text-center border-2 border-[#18181b] rounded-xl text-[#18181b] font-bold bg-[#18181b]/5 text-xs">Student</button>
+                                    <button class="flex-1 py-3 text-center border-2 border-gray-200 rounded-xl text-gray-500 font-semibold text-xs">Professional</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="saveProfile()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Save & Explore</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Home Dashboard (New Branding) -->
+                <div data-screen="home" class="phone-screen overflow-hidden bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Header App Bar -->
+                    <div class="bg-white px-4 pt-8 pb-4 flex items-center justify-between border-b border-gray-100 shrink-0">
+                        <div class="flex items-center space-x-2">
+                            <span id="home-avatar-initials" onclick="goToScreen('profileEdit')" class="w-9 h-9 rounded-full bg-[#18181b]/10 flex items-center justify-center font-bold text-[#18181b] text-sm cursor-pointer hover:opacity-80">AK</span>
+                            <div onclick="goToScreen('locationSelector')" class="cursor-pointer hover:opacity-80">
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Relocating to</p>
+                                <h4 id="home-area-display" class="text-xs font-bold text-gray-800 flex items-center">Indiranagar, Blr <span class="material-symbols-outlined text-[14px] text-gray-400 ml-0.5">expand_more</span></h4>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="goToScreen('savedStays')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500 hover:text-red-500"><span class="material-symbols-outlined text-[18px]">favorite</span></button>
+                            <button onclick="goToNotifications()" class="relative w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">notifications</span><span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white rounded-full text-[8px] font-bold flex items-center justify-center hidden">0</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Sticky Search & Segment Tab -->
+                    <div class="p-4 bg-white border-b border-gray-100 space-y-3 shrink-0">
+                        <div class="flex items-center border border-gray-200 rounded-xl px-3 py-2 bg-gray-50">
+                            <span class="material-symbols-outlined text-gray-400 text-[20px] mr-2">search</span>
+                            <input type="text" id="home-search-input" placeholder="Search PGs, hostels, or flats..." class="flex-1 bg-transparent border-0 p-0 focus:ring-0 text-xs text-gray-700 font-medium">
+                            <button onclick="goToLocationMap()" class="text-gray-400 hover:text-gray-600 mr-2 flex items-center p-1.5 active:scale-95 transition-all" title="Pin on Map"><span class="material-symbols-outlined text-[20px]">location_on</span></button>
+                            <button onclick="goToScreen('filters')" class="text-[#18181b] hover:opacity-80 flex items-center p-1.5 active:scale-95 transition-all" title="Filters"><span class="material-symbols-outlined text-[20px]">tune</span></button>
+                        </div>
+                        <!-- Segment Switcher Tab -->
+                        <div class="flex bg-gray-100 p-1 rounded-lg">
+                            <button id="tab-flat" onclick="setDualMode('flat')" class="flex-1 py-2 text-center text-[13px] font-bold text-white rounded-lg bg-[#18181b] shadow-sm transition-all">Room / Flat Mode</button>
+                            <button id="tab-pg" onclick="setDualMode('pg')" class="flex-1 py-2 text-center text-[13px] font-medium text-gray-500 rounded-lg transition-all">PG / Hostel Mode</button>
+                        </div>
+                    </div>
+
+                    <!-- Property listings scroll container -->
+                    <div class="flex-1 overflow-y-auto p-4 min-h-0">
+                        <!-- Map Quick Action Bar Card -->
+                        <div onclick="goToLocationMap()" class="bg-white border border-gray-200 rounded-xl p-3.5 flex items-center justify-between mb-4 cursor-pointer hover:shadow-sm transition-shadow">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-9 h-9 rounded-full bg-[#18181b]/5 text-[#18181b] flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-[20px] font-bold">map</span>
+                                </span>
+                                <div>
+                                    <h5 class="text-xs font-bold text-gray-900">Search near a custom point</h5>
+                                    <p class="text-[10px] text-gray-400">Pin a location on map to find nearby stays</p>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 text-[18px]">chevron_right</span>
+                        </div>
+
+                        <div id="property-grid">
+                            <!-- Dynamic Content Rendered by app.js -->
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation Bar -->
+                    <nav class="bg-white border-t border-gray-100 py-2 px-6 flex justify-between items-center shrink-0">
+                        <button onclick="goToScreen('home')" class="flex flex-col items-center text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">explore</span>
+                            <span class="text-[9px] font-bold mt-0.5">Explore</span>
+                        </button>
+                        <button onclick="goToMyBounties()" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">assignment</span>
+                            <span class="text-[9px] font-medium mt-0.5">My Bounties</span>
+                        </button>
+                        <button onclick="goToScreen('messagesList')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">chat</span>
+                            <span class="text-[9px] font-medium mt-0.5">Messages</span>
+                        </button>
+                        <button onclick="goToScreen('profileEdit')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">person</span>
+                            <span class="text-[9px] font-medium mt-0.5">Profile</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- SCREEN: Select Location -->
+                <div data-screen="locationSelector" class="phone-screen bg-white text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Top navigation and tab selector -->
+                    <div class="flex-1 flex flex-col min-h-0">
+                        <div class="px-6 pt-8 pb-3 border-b border-gray-100 flex items-center justify-between shrink-0">
+                            <h3 class="text-base font-bold text-gray-900">Select Location</h3>
+                            <button onclick="goToScreen('home')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"><span class="material-symbols-outlined text-[18px]">close</span></button>
+                        </div>
+                        
+                        <!-- Search and Map Tabs -->
+                        <div class="flex border-b border-gray-100 shrink-0 bg-white p-2">
+                            <button id="loc-tab-search" onclick="setLocationTab('search')" class="flex-1 py-2 text-center text-xs font-bold text-[#18181b] border-b-2 border-[#18181b] transition-all">Search Areas</button>
+                            <button id="loc-tab-map" onclick="setLocationTab('map')" class="flex-1 py-2 text-center text-xs font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 transition-all">Pin on Map</button>
+                        </div>
+
+                        <!-- TAB CONTENT: Search list (scrollable) -->
+                        <div id="loc-content-search" class="flex-1 overflow-y-auto p-5 space-y-5">
+                            <!-- Search Bar -->
+                            <div class="flex items-center border border-gray-200 rounded-xl px-3 py-2.5 bg-gray-50">
+                                <span class="material-symbols-outlined text-gray-400 text-[18px] mr-2">search</span>
+                                <input type="text" id="loc-search-input" oninput="filterAreas()" placeholder="Search city or area..." class="flex-1 bg-transparent border-0 p-0 focus:ring-0 text-xs text-gray-700 font-medium">
+                            </div>
+
+                            <!-- Geolocation CTA -->
+                            <button onclick="useCurrentLocation()" class="w-full bg-[#18181b]/5 hover:bg-[#18181b]/10 text-[#18181b] border border-[#18181b]/10 rounded-xl p-3 flex items-center justify-center space-x-2 transition-all">
+                                <span class="material-symbols-outlined text-[20px] font-bold">my_location</span>
+                                <span class="text-xs font-bold">Use my current location</span>
+                            </button>
+
+                            <!-- Popular Cities -->
+                            <div class="space-y-2">
+                                <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Popular Cities</h4>
+                                <div class="flex flex-wrap gap-2" id="popular-cities-list">
+                                    <button id="city-Bengaluru" onclick="selectCity('Bengaluru')" class="px-4 py-2 rounded-full border-2 border-transparent bg-[#18181b] text-white text-xs font-bold flex items-center">Bengaluru <span class="material-symbols-outlined text-[12px] ml-1">check</span></button>
+                                    <button id="city-Pune" onclick="selectCity('Pune')" class="px-4 py-2 rounded-full border-2 border-gray-150 text-gray-500 text-xs font-semibold bg-white hover:border-gray-300">Pune</button>
+                                    <button id="city-Hyderabad" onclick="selectCity('Hyderabad')" class="px-4 py-2 rounded-full border-2 border-gray-150 text-gray-500 text-xs font-semibold bg-white hover:border-gray-300">Hyderabad</button>
+                                    <button id="city-Chennai" onclick="selectCity('Chennai')" class="px-4 py-2 rounded-full border-2 border-gray-150 text-gray-500 text-xs font-semibold bg-white hover:border-gray-300">Chennai</button>
+                                    <button id="city-Mumbai" onclick="selectCity('Mumbai')" class="px-4 py-2 rounded-full border-2 border-gray-150 text-gray-500 text-xs font-semibold bg-white hover:border-gray-300">Mumbai</button>
+                                    <button id="city-Delhi" onclick="selectCity('Delhi')" class="px-4 py-2 rounded-full border-2 border-gray-150 text-gray-500 text-xs font-semibold bg-white hover:border-gray-300">Delhi</button>
+                                </div>
+                            </div>
+
+                            <!-- Popular Areas list -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider" id="areas-header">Popular Areas in Bengaluru</h4>
+                                    <span class="text-[9px] text-gray-400 font-bold uppercase tracking-wider" id="areas-count">8 Found</span>
+                                </div>
+                                <div class="space-y-1" id="popular-areas-list">
+                                    <!-- Rendered dynamically in app.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB CONTENT: Map Pin mode -->
+                        <div id="loc-content-map" class="flex-1 flex flex-col min-h-0 hidden relative bg-gray-50">
+                            <!-- Helper overlay instruction -->
+                            <div class="absolute top-3 left-3 right-3 z-10 bg-white/95 backdrop-blur-md border border-gray-100 p-2.5 rounded-xl text-center shadow-sm pointer-events-none">
+                                <p class="text-[10px] text-gray-500 leading-tight">Tap/click anywhere on the map to drop the pin and search nearby stays.</p>
+                            </div>
+                            
+                            <!-- Interactive Map Canvas container -->
+                            <div class="flex-1 relative bg-slate-200 overflow-hidden min-h-0 cursor-crosshair" onclick="onMapPinClick(event)">
+                                <canvas id="loc-map-canvas" width="375" height="420" class="w-full h-full block"></canvas>
+                                
+                                
+                                
+                                
+                            </div>
+
+                            <!-- Bottom card with coordinates / address and search CTA -->
+                            <div class="bg-white p-4 border-t border-gray-100 space-y-3 shrink-0">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="w-9 h-9 rounded-full bg-[#18181b]/5 text-[#18181b] flex items-center justify-center shrink-0">
+                                            <span class="material-symbols-outlined text-[20px]">location_on</span>
+                                        </span>
+                                        <div>
+                                            <h5 class="text-xs font-bold text-gray-900" id="map-pin-address">Indiranagar 100ft Rd</h5>
+                                            <p class="text-[10px] text-gray-400" id="map-pin-stats">3 PGs & 2 Flats found in 1.5 km</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="confirmMapPin()" class="flex-1 bg-white border border-gray-200 text-gray-700 py-3 rounded-xl font-bold text-xs hover:bg-gray-50 active:scale-98 transition-all">Search Stays</button>
+                                    <button onclick="openMapPrefDrawer()" class="flex-1 bg-[#18181b] text-white py-3 rounded-xl font-bold text-xs hover:opacity-90 active:scale-98 transition-all">Set Prefs & Notify Dudes</button>
+                                </div>
+                            </div>
+
+                            <!-- Preferences Drawer Overlay -->
+                            <div id="map-pref-drawer" class="absolute inset-x-0 bottom-0 bg-white rounded-t-3xl border-t border-gray-200 z-30 shadow-2xl p-6 transition-all duration-300 transform translate-y-full flex flex-col space-y-4">
+                                <div class="flex justify-between items-center shrink-0">
+                                    <div>
+                                        <h4 class="text-sm font-bold text-gray-900">Bounty Preferences</h4>
+                                        <p class="text-[10px] text-gray-400 font-semibold" id="map-pref-address">12th Main Road, Indiranagar</p>
+                                    </div>
+                                    <button onclick="closeMapPrefDrawer()" class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"><span class="material-symbols-outlined text-[16px]">close</span></button>
+                                </div>
+                                
+                                <!-- PG vs Flat Toggle -->
+                                <div class="flex bg-gray-100 p-1 rounded-lg shrink-0">
+                                    <button id="map-toggle-flat" onclick="setMapPrefMode('flat')" class="flex-1 py-1.5 text-center text-xs font-bold text-white rounded-lg bg-[#18181b] shadow-sm transition-all">Room / Flat</button>
+                                    <button id="map-toggle-pg" onclick="setMapPrefMode('pg')" class="flex-1 py-1.5 text-center text-xs font-medium text-gray-500 rounded-lg transition-all">PG / Hostel</button>
+                                </div>
+
+                                <!-- Dynamic preferences fields -->
+                                <div class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs">
+                                    <!-- Flat Prefs section -->
+                                    <div id="map-prefs-flat" class="space-y-3">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Layout Preference</label>
+                                            <select id="map-flat-bhk" class="w-full border border-gray-200 rounded-lg px-2.5 py-2 text-xs font-semibold focus:border-[#18181b] focus:ring-0">
+                                                <option value="1BHK">1 BHK</option>
+                                                <option value="2BHK">2 BHK</option>
+                                                <option value="3BHK">3 BHK</option>
+                                                <option value="1RK">1 RK</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Furnishing Level</label>
+                                            <select id="map-flat-furnishing" class="w-full border border-gray-200 rounded-lg px-2.5 py-2 text-xs font-semibold focus:border-[#18181b] focus:ring-0">
+                                                <option value="semi-furnished">Semi-Furnished</option>
+                                                <option value="fully-furnished">Fully-Furnished</option>
+                                                <option value="unfurnished">Unfurnished</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- PG Prefs section (hidden by default) -->
+                                    <div id="map-prefs-pg" class="space-y-3 hidden">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Sharing Preference</label>
+                                            <select id="map-pg-sharing" class="w-full border border-gray-200 rounded-lg px-2.5 py-2 text-xs font-semibold focus:border-[#18181b] focus:ring-0">
+                                                <option value="single">Single Sharing</option>
+                                                <option value="double">Double Sharing</option>
+                                                <option value="triple">Triple Sharing</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Dietary Rules</label>
+                                            <select id="map-pg-food" class="w-full border border-gray-200 rounded-lg px-2.5 py-2 text-xs font-semibold focus:border-[#18181b] focus:ring-0">
+                                                <option value="veg">Veg Only kitchen</option>
+                                                <option value="non-veg">No dietary restrictions</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button onclick="raiseMapBounty()" class="w-full bg-[#BA7517] text-white py-3 rounded-xl font-bold text-xs hover:opacity-90 active:scale-98 transition-all shrink-0">Raise Bounty & Notify Dudes (5 km)</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SCREEN: Filter Bottom Sheet -->
+                <div data-screen="filters" class="phone-screen bg-white text-gray-900 p-6 flex flex-col justify-between hidden">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-900">Filters</h3>
+                            <button onclick="goToScreen('home')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">close</span></button>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Budget Slider -->
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Monthly Budget Limit</label>
+                                <div class="flex items-center justify-between text-xs font-bold text-gray-700 mb-1">
+                                    <span>₹5,000</span>
+                                    <span class="text-[#18181b]" id="filter-budget-value">Max: ₹25,000</span>
+                                </div>
+                                <input type="range" id="filter-budget-max" min="5000" max="50000" step="1000" value="25000" class="w-full accent-[#18181b]">
+                            </div>
+
+                            <!-- BHK configurations -->
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Flat Layout (BHK)</label>
+                                <div class="flex space-x-2">
+                                    <button id="filter-1RK" onclick="toggleFilterLayout('1RK')" class="flex-1 py-2 text-center border border-gray-200 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100">1 RK</button>
+                                    <button id="filter-1BHK" onclick="toggleFilterLayout('1BHK')" class="flex-1 py-2 text-center border border-gray-200 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100">1 BHK</button>
+                                    <button id="filter-2BHK" onclick="toggleFilterLayout('2BHK')" class="flex-1 py-2 text-center border border-gray-200 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100">2 BHK</button>
+                                </div>
+                            </div>
+
+                            <!-- Furnishing Levels -->
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Furnishing Status</label>
+                                <select class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:border-[#18181b] focus:ring-0">
+                                    <option value="semi-furnished">Semi-Furnished</option>
+                                    <option value="fully-furnished">Fully-Furnished</option>
+                                    <option value="unfurnished">Unfurnished</option>
+                                </select>
+                            </div>
+
+                            <!-- Amenities -->
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Preferences</label>
+                                <label class="flex items-center space-x-2 text-xs text-gray-700 font-semibold cursor-pointer">
+                                    <input type="checkbox" checked class="rounded border-gray-300 text-[#18181b] focus:ring-0">
+                                    <span>Bachelor friendly (No family-only restrictions)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="applyFilters()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Apply Filters</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Search Results List -->
+                <div data-screen="searchResults" class="phone-screen bg-background text-gray-900 p-4 flex flex-col justify-between hidden">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <button onclick="goToScreen('home')" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-gray-500 border border-gray-100"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold text-gray-800">Search Results</h3>
+                            </div>
+                            <span class="text-[10px] bg-gray-100 text-gray-500 font-bold px-2 py-0.5 rounded-full">3 matches</span>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Card 1 -->
+                            <div onclick="goToPropertyDetail('sunrise')" class="flex bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 p-3 cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400&q=80" class="w-20 h-20 object-cover rounded-lg mr-3" alt="Sunrise">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-gray-900 text-[13px] truncate">Sunrise Apartment</h4>
+                                    <p class="text-[10px] text-gray-500 truncate mb-1">Indiranagar, Bengaluru</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="font-price-sm text-[12px] font-bold text-gray-900">₹18,500/mo</span>
+                                        <span class="text-[10px] text-[#18181b] font-bold flex items-center">Verify <span class="material-symbols-outlined text-[12px] ml-0.5">verified</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Property details -->
+                <div data-screen="propertyDetail" class="phone-screen bg-white text-gray-900 flex flex-col justify-between hidden">
+                    <div>
+                        <!-- Hero Photo Carousel -->
+                        <div id="detail-img" class="h-64 bg-gray-200 bg-cover bg-center relative flex flex-col justify-between p-4" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400&q=80');">
+                            <div class="flex items-center justify-between w-full">
+                                <button onclick="goToScreen('home')" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                                <button id="detail-heart-btn" onclick="onDetailHeartClick()" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white"><span class="material-symbols-outlined text-[18px]" id="detail-heart-icon">favorite_border</span></button>
+                            </div>
+                            <div class="flex justify-center space-x-1">
+                                <span class="w-4 h-1 rounded-full bg-white"></span>
+                                <span class="w-1 h-1 rounded-full bg-white/60"></span>
+                                <span class="w-1 h-1 rounded-full bg-white/60"></span>
+                            </div>
+                        </div>
+
+                        <!-- Info Breakout -->
+                        <div class="p-5 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div class="space-y-1">
+                                    <h2 id="detail-title" class="text-xl font-bold text-gray-900 leading-tight">Sunrise Apartment</h2>
+                                    <p id="detail-area" class="text-xs text-gray-500 flex items-center"><span class="material-symbols-outlined text-[14px] mr-0.5">location_on</span>Indiranagar, Bengaluru</p>
+                                </div>
+                                <div class="flex flex-col items-end space-y-1.5">
+                                    <span class="bg-[#18181b]/10 text-[#18181b] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" id="detail-bhk">1 BHK</span>
+                                    <div id="detail-verified-badge"></div>
+                                </div>
+                            </div>
+
+                            <!-- Pricing -->
+                            <div class="flex items-baseline space-x-2 border-y border-gray-100 py-3">
+                                <span id="detail-price" class="text-xl font-bold font-price-lg text-gray-900">₹18,500/mo</span>
+                                <span class="text-xs text-gray-400">Security Deposit: ₹50,000</span>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">Property Details</h4>
+                                <p class="text-xs text-gray-600 leading-relaxed">Beautifully ventilated modular layout in prime area of Indiranagar. Fully accessible balcony, premium wardrobe fits, and kitchen modules built-in.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hire a Dude CTA Button (High prominence) -->
+                    <div class="p-4 border-t border-gray-100 bg-white">
+                        <button onclick="goToScreen('bountyStep1')" class="w-full bg-[#BA7517] text-white py-3.5 rounded-xl font-bold text-xs hover:opacity-95 transition-all shadow-md flex items-center justify-center">
+                            <span class="material-symbols-outlined mr-2 text-[18px]">verified</span>
+                            Hire a Dude to visit this place (₹399)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Post Bounty - Step 1: Location -->
+                <div data-screen="bountyStep1" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('propertyDetail')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 1 of 5</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h2 class="text-xl font-bold text-gray-900 leading-tight">Verify Property Link</h2>
+                            <p class="text-xs text-gray-500">Provide the exact location or URL of the rental listing.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Verify Location</label>
+                                <input type="text" id="bounty-loc-input" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold focus:border-[#18181b] focus:ring-0" value="Sunrise Apartment, Indiranagar, Bengaluru">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Rental listing URL (MagicBricks, NoBroker, etc.)</label>
+                                <input type="url" id="bounty-link-input" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold focus:border-[#18181b] focus:ring-0 text-gray-500" value="https://www.magicbricks.com/propertyDetails/Sunrise-Apartment-1BHK-Flat">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="saveWizardStep1()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Post Bounty - Step 2: Preferences -->
+                <div data-screen="bountyStep2" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('bountyStep1')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 2 of 5</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h2 class="text-xl font-bold text-gray-900 leading-tight">Room Preferences</h2>
+                            <p class="text-xs text-gray-500">Tell your assigned Dude what to inspect particularly.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Gender Preference</label>
+                                <div class="flex space-x-2">
+                                    <label class="flex-1 border-2 border-gray-100 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer text-center text-xs font-semibold text-gray-500 hover:border-[#18181b]">
+                                        <input type="radio" name="wizard-gender" value="male" class="sr-only">
+                                        <span>Male only</span>
+                                    </label>
+                                    <label class="flex-1 border-2 border-gray-100 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer text-center text-xs font-semibold text-gray-500 hover:border-[#18181b]">
+                                        <input type="radio" name="wizard-gender" value="female" class="sr-only">
+                                        <span>Female only</span>
+                                    </label>
+                                    <label class="flex-1 border-2 border-[#18181b] bg-[#18181b]/5 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer text-center text-xs font-bold text-[#18181b]">
+                                        <input type="radio" name="wizard-gender" value="no-pref" checked class="sr-only">
+                                        <span>No Pref</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Kitchen Pref</label>
+                                <select class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:border-[#18181b] focus:ring-0">
+                                    <option value="veg">Veg Only Kitchen allowed</option>
+                                    <option value="no-pref" selected>No dietary restrictions</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="saveWizardStep2()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Continue</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Post Bounty - Step 3: Timeline -->
+                <div data-screen="bountyStep3" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('bountyStep2')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 3 of 5</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h2 class="text-xl font-bold text-gray-900 leading-tight">Verify Timeline</h2>
+                            <p class="text-xs text-gray-500">Provide preferred move-in targets and stay requirements.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Proposed Move-In Date</label>
+                                <input type="date" id="wizard-date-input" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold focus:border-[#18181b] focus:ring-0 text-gray-700 font-medium" value="2026-07-01">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Preferred Stay Duration (Months)</label>
+                                <input type="number" id="wizard-duration-input" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold focus:border-[#18181b] focus:ring-0 font-medium" value="6">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="saveWizardStep3()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Timeline Details OK</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Post Bounty - Step 4: Fee -->
+                <div data-screen="bountyStep4" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('bountyStep3')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 4 of 5</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h2 class="text-xl font-bold text-gray-900 leading-tight">Fee Transparency</h2>
+                            <p class="text-xs text-gray-500">Fair calculations. No hidden brokerage surprises.</p>
+                        </div>
+                        
+                        <!-- Invoice Card Breakdown -->
+                        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-4 space-y-3">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-500 font-medium">Base Visit Fee</span>
+                                <span class="font-bold font-price-sm">₹299</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-500 font-medium">Dude Transport Fuel (Indiranagar)</span>
+                                <span class="font-bold font-price-sm">₹100</span>
+                            </div>
+                            <hr class="border-gray-200">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-bold text-gray-900">Total Bounty Fee</span>
+                                <span class="text-lg font-bold font-price-lg text-[#18181b]">₹399</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="saveWizardStep4()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Confirm & Pay Fee</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Post Bounty - Step 5: Review -->
+                <div data-screen="bountyStep5" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('bountyStep4')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Step 5 of 5</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h2 class="text-xl font-bold text-gray-900 leading-tight">Review Bounty</h2>
+                            <p class="text-xs text-gray-500">Please review check details before posting.</p>
+                        </div>
+                        <!-- Summary checklist parameters -->
+                        <div class="space-y-3 text-xs border border-gray-100 rounded-xl p-4 bg-gray-50">
+                            <div>
+                                <span class="text-gray-400 block font-semibold mb-0.5">Location</span>
+                                <span id="rev-loc" class="font-bold text-gray-800">Sunrise Apartment, Indiranagar</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400 block font-semibold mb-0.5">Specifications</span>
+                                <span id="rev-pref" class="font-bold text-gray-800">Private Room (No Pref)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400 block font-semibold mb-0.5">Timeline</span>
+                                <span id="rev-time" class="font-bold text-gray-800">Move-in: 2026-07-01</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400 block font-semibold mb-0.5">Bounty Payment</span>
+                                <span id="rev-fee" class="font-bold text-[#18181b]">₹399</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="submitBounty()" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Pay & Post Bounty</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Post Bounty - Success Screen -->
+                <div data-screen="bountySuccess" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="my-auto flex flex-col items-center text-center space-y-6">
+                        <span class="w-20 h-20 rounded-full bg-[#18181b]/10 flex items-center justify-center text-[#18181b]">
+                            <span class="material-symbols-outlined text-[44px] font-bold">celebration</span>
+                        </span>
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-bold tracking-tight text-gray-900">Bounty Posted!</h2>
+                            <p class="text-xs text-gray-500 max-w-[240px]">Your inspection bounty is live on the board. Matching a local Dude representative...</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="loadBountyWaiting(); goToScreen('bountyWaiting')" class="w-full bg-[#18181b] text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Track Status</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Bounty Detail - Assigning Dude -->
+                <div data-screen="bountyWaiting" class="phone-screen bg-white text-gray-900 p-6 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('home')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <h3 class="text-sm font-bold text-gray-800">Bounty Status</h3>
+                        </div>
+
+                        <!-- Single active match details container -->
+                        <div id="bounty-waiting-content" class="space-y-6">
+                            <!-- Pulse Matching Card -->
+                            <div class="border border-gray-100 rounded-2xl p-6 text-center space-y-4 shadow-sm bg-gray-50">
+                                <div class="relative w-16 h-16 mx-auto flex items-center justify-center">
+                                    <span class="absolute inset-0 bg-[#BA7517]/10 rounded-full animate-ping"></span>
+                                    <span class="w-12 h-12 rounded-full bg-[#BA7517]/10 flex items-center justify-center text-[#BA7517]">
+                                        <span class="material-symbols-outlined text-[24px]">hourglass_empty</span>
+                                    </span>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 id="waiting-bounty-status-title" class="font-bold text-gray-900 text-sm">Matching with a Dude...</h4>
+                                    <p id="waiting-bounty-status-desc" class="text-[11px] text-gray-400">Locating the nearest representative in Indiranagar Area</p>
+                                </div>
+                            </div>
+
+                            <!-- Bounty details info -->
+                            <div class="space-y-2 text-xs border border-gray-100 rounded-xl p-4 bg-white">
+                                <div class="flex justify-between"><span class="text-gray-400">Address</span><span id="waiting-bounty-address" class="font-semibold text-gray-800">12th Main Road, Indiranagar</span></div>
+                                <div class="flex justify-between"><span class="text-gray-400">Type</span><span id="waiting-bounty-type" class="font-semibold text-gray-800">Flat Inspection</span></div>
+                                <div class="flex justify-between"><span class="text-gray-400">Fee Status</span><span id="waiting-bounty-fee" class="font-semibold text-emerald-600">Paid (₹399)</span></div>
+                            </div>
+                        </div>
+
+                        <!-- All Bounties List container -->
+                        <div id="bounty-list-container" class="space-y-3 hidden">
+                            <!-- Dynamic items injected by app.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Bounty Detail - Live Tracking -->
+                <div data-screen="bountyTracking" class="phone-screen bg-white text-gray-900 flex flex-col justify-between hidden">
+                    <div class="flex-1 flex flex-col min-h-0 relative">
+                        <!-- Top header overlay -->
+                        <div class="absolute top-8 left-4 right-4 z-20 bg-white/95 backdrop-blur-md border border-gray-100 p-3 rounded-2xl flex items-center justify-between shadow-sm">
+                            <div class="flex items-center space-x-2">
+                                <button onclick="goToScreen('home')" class="text-gray-400 hover:text-gray-600"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <div>
+                                    <h4 class="text-xs font-bold text-gray-900">Rahul S. is riding</h4>
+                                    <p class="text-[9px] text-gray-400">Arriving in approx. <span class="text-[#BA7517] font-semibold">4 mins</span></p>
+                                </div>
+                            </div>
+                            <button onclick="goToScreen('chat')" class="bg-[#18181b] text-white text-[10px] font-bold px-3 py-1.5 rounded-full flex items-center"><span class="material-symbols-outlined text-[12px] mr-1">chat</span> Chat</button>
+                        </div>
+
+                        <!-- Canvas Map Sim -->
+                        <div class="flex-1 bg-gray-100 relative min-h-0">
+                            <canvas id="tracking-map-canvas" width="375" height="600" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <!-- Bottom Dude profile card overlay -->
+                        <div class="bg-white p-4 border-t border-gray-100 z-20 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <img src="dude.jpg" class="w-10 h-10 object-cover object-top rounded-full" alt="Rahul S.">
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-900">Rahul S. (Dude)</h4>
+                                        <p class="text-[10px] text-emerald-600 flex items-center font-semibold"><span class="material-symbols-outlined text-[12px] mr-0.5">verified</span>4.9 Rating (120 visits)</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-gray-800 bg-gray-50 border border-gray-100 px-3 py-1.5 rounded-xl font-mono">KA03 H1234</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Full Dude Report -->
+                <div data-screen="dudeReport" class="phone-screen bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <div class="p-4 space-y-4">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <h3 class="text-sm font-bold text-gray-900 flex items-center">
+                                <span class="material-symbols-outlined text-[#18181b] mr-1.5 text-[20px]">verified</span> Dude Verification Report
+                            </h3>
+                            <span class="text-[9px] bg-emerald-50 text-emerald-600 border border-emerald-100 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">COMPLETED</span>
+                        </div>
+
+                        <!-- Real-time Photos Gallery Grid -->
+                        <div class="space-y-2">
+                            <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Property Photo Log (Click to view)</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="h-20 bg-gray-100 rounded-lg overflow-hidden relative cursor-pointer" onclick="goToScreen('photoGallery')">
+                                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-black/50 text-[8px] text-white px-1.5 py-0.5 rounded-full font-bold">Living</span>
+                                </div>
+                                <div class="h-20 bg-gray-100 rounded-lg overflow-hidden relative cursor-pointer" onclick="goToScreen('photoGallery')">
+                                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-black/50 text-[8px] text-white px-1.5 py-0.5 rounded-full font-bold">Kitchen</span>
+                                </div>
+                                <div class="h-20 bg-gray-100 rounded-lg overflow-hidden relative cursor-pointer" onclick="goToScreen('photoGallery')">
+                                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-black/50 text-[8px] text-white px-1.5 py-0.5 rounded-full font-bold">Bath</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Checklist report -->
+                        <div class="space-y-3">
+                            <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Detailed Verification Checklists</h4>
+                            
+                            <!-- Check 1: Water & Plumbing -->
+                            <div class="bg-white border border-gray-100 rounded-xl p-3 flex items-start space-x-3 shadow-sm">
+                                <span class="material-symbols-outlined text-emerald-600 font-bold text-[20px] shrink-0">check_circle</span>
+                                <div class="space-y-0.5">
+                                    <h5 class="text-xs font-bold text-gray-800">Water pressure & Leak check</h5>
+                                    <p class="text-[11px] text-gray-500">Bathroom and washbasin pressure verified. Kitchen tap has a tiny slow drip under the pipeline, rest dry.</p>
+                                </div>
+                            </div>
+
+                            <!-- Check 2: Locks & Doors -->
+                            <div class="bg-white border border-gray-100 rounded-xl p-3 flex items-start space-x-3 shadow-sm">
+                                <span class="material-symbols-outlined text-emerald-600 font-bold text-[20px] shrink-0">check_circle</span>
+                                <div class="space-y-0.5">
+                                    <h5 class="text-xs font-bold text-gray-800">Main door lock & hinges check</h5>
+                                    <p class="text-[11px] text-gray-500">Latch, deadbolt lock, and hinge stability verified. Key operates smoothly without catch.</p>
+                                </div>
+                            </div>
+
+                            <!-- Check 3: Light & Ventilation -->
+                            <div class="bg-white border border-gray-100 rounded-xl p-3 flex items-start space-x-3 shadow-sm">
+                                <span class="material-symbols-outlined text-emerald-600 font-bold text-[20px] shrink-0">check_circle</span>
+                                <div class="space-y-0.5">
+                                    <h5 class="text-xs font-bold text-gray-800">Electrical outlets & Light sockets</h5>
+                                    <p class="text-[11px] text-gray-500">All power ports check OK. Geyser power switch tested and operational.</p>
+                                </div>
+                            </div>
+
+                            <!-- Check 4: Neighborhood details -->
+                            <div class="bg-white border border-gray-100 rounded-xl p-3 flex items-start space-x-3 shadow-sm">
+                                <span class="material-symbols-outlined text-amber-600 font-bold text-[20px] shrink-0">warning</span>
+                                <div class="space-y-0.5">
+                                    <h5 class="text-xs font-bold text-gray-800">Noise levels & Metro proximity</h5>
+                                    <p class="text-[11px] text-gray-500">It is 200m from metro track. Moderate steel train sound audible in balcony, minimal inside with windows shut.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audio Note Review -->
+                        <div class="bg-white border border-gray-100 rounded-xl p-4 flex items-center justify-between shadow-sm">
+                            <div class="flex items-center space-x-3">
+                                <button class="w-8 h-8 rounded-full bg-[#18181b]/10 text-[#18181b] flex items-center justify-center hover:bg-[#18181b]/20"><span class="material-symbols-outlined text-[18px]">play_arrow</span></button>
+                                <div>
+                                    <h5 class="text-xs font-bold text-gray-800">Dude Audio Review Summary</h5>
+                                    <p class="text-[9px] text-gray-400">Duration: 1m 24s</p>
+                                </div>
+                            </div>
+                            <span class="w-12 h-4 bg-gray-100 rounded flex items-center justify-center text-[8px] text-gray-400 font-bold">1.2 MB</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white border-t border-gray-100">
+                        <button onclick="goToScreen('bountyApproval')" class="w-full bg-[#18181b] text-white py-3 rounded-xl font-bold text-xs hover:opacity-95 transition-all">Proceed to Approval Decisions</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Bounty Approval Decision -->
+                <div data-screen="bountyApproval" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('dudeReport')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <h3 class="text-sm font-bold text-gray-800">Final Decision</h3>
+                        </div>
+
+                        <div class="space-y-2 text-center py-4">
+                            <span class="material-symbols-outlined text-[48px] text-[#18181b] mb-2">recommend</span>
+                            <h4 class="font-bold text-gray-900 text-base">Approve or Dispute Stay?</h4>
+                            <p class="text-xs text-gray-500 max-w-[220px] mx-auto">Based on Dude Rahul’s check details, please choose your approval decision.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button onclick="approveBounty()" class="w-full py-3 bg-[#18181b] text-white font-bold rounded-xl text-xs shadow-sm hover:opacity-90 active:scale-98 transition-all flex items-center justify-center"><span class="material-symbols-outlined mr-2 text-[18px]">verified</span> Approve & Save Stay</button>
+                            <button onclick="goToScreen('dispute')" class="w-full py-3 border border-red-200 text-red-500 font-bold rounded-xl text-xs hover:bg-red-50 active:scale-98 transition-all flex items-center justify-center"><span class="material-symbols-outlined mr-2 text-[18px]">assignment_late</span> Dispute Verification Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Dispute Stay Form -->
+                <div data-screen="dispute" class="phone-screen bg-white text-gray-900 px-6 py-10 flex flex-col justify-between hidden">
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center justify-between">
+                            <button onclick="goToScreen('bountyApproval')" class="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center text-gray-500"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+                            <h3 class="text-sm font-bold text-gray-800">Raise Dispute</h3>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-gray-900 text-base">What was incorrect?</h4>
+                            <p class="text-xs text-gray-500">Provide details on listing differences or Dude inspection concerns.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Dispute Category</label>
+                                <select id="dispute-category" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:border-red-500 focus:ring-0">
+                                    <option>Fake Photos in Portal Listing</option>
+                                    <option>Dude overlooked pipeline water leak</option>
+                                    <option>Neighborhood safety concerns</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-400 uppercase mb-2">Describe Details</label>
+                                <textarea id="dispute-description" placeholder="Paste description details of discrepancy..." rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold focus:border-red-500 focus:ring-0"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="raiseBountyDispute()" class="w-full bg-red-500 text-white py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-all shadow-sm">Submit Dispute Details</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Live Chat with Rahul S. (Dude) -->
+                <div data-screen="chat" class="phone-screen bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Top Chat App Bar -->
+                    <div class="bg-white px-4 pt-8 pb-3 flex items-center justify-between border-b border-gray-100 shrink-0">
+                        <div class="flex items-center space-x-2">
+                            <button onclick="goToScreen('home')" class="text-gray-400 hover:text-gray-600"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                            <img src="dude.jpg" class="w-8 h-8 object-cover object-top rounded-full" alt="Rahul S.">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-900">Rahul S. (Dude)</h4>
+                                <p class="text-[9px] text-emerald-600 font-semibold flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span> Active checking</p>
+                            </div>
+                        </div>
+                        <button onclick="goToScreen('dudeReport')" class="bg-[#BA7517]/10 text-[#BA7517] text-[10px] font-bold px-3 py-1.5 rounded-full flex items-center"><span class="material-symbols-outlined text-[12px] mr-1">assignment</span> Report</button>
+                    </div>
+
+                    <!-- Chat Body Container -->
+                    <div id="chat-body-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#f0f2f5]/40 min-h-0">
+                        <!-- Message 1 -->
+                        <div class="flex justify-start mb-3">
+                            <div class="max-w-[75%] bg-white text-gray-800 px-4 py-2 rounded-2xl rounded-tl-none text-[13px] shadow-sm border border-gray-100">
+                                <p>Hey there! I am Rahul. I am headed to Sunrise Apartment now to verify it for you.</p>
+                                <span class="text-[9px] text-gray-400 block mt-1">12:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom chat input bar -->
+                    <div class="bg-white border-t border-gray-100 p-3 flex items-center space-x-2 shrink-0">
+                        <button class="w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:text-[#18181b]"><span class="material-symbols-outlined text-[20px]">attach_file</span></button>
+                        <input type="text" id="chat-input-bar" placeholder="Ask Rahul to check plumbing, doors..." class="flex-1 bg-gray-50 border-0 rounded-xl px-4 py-2 text-xs text-gray-700 font-medium focus:ring-0" onkeydown="if(event.key==='Enter') sendChatMessage()">
+                        <button onclick="sendChatMessage()" class="w-9 h-9 rounded-full bg-[#18181b] text-white flex items-center justify-center hover:opacity-90"><span class="material-symbols-outlined text-[18px]">send</span></button>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Chats / Messages Inbox -->
+                <div data-screen="messagesList" class="phone-screen overflow-hidden bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Top Chat App Bar -->
+                    <div class="bg-white px-4 pt-8 pb-3 border-b border-gray-100 shrink-0">
+                        <h3 class="text-sm font-bold text-gray-900">Active Conversations</h3>
+                    </div>
+                    <!-- Messages List Scroll Container -->
+                    <div class="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
+                        <div onclick="goToScreen('chat')" class="flex bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 p-3 cursor-pointer items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <img src="dude.jpg" class="w-10 h-10 object-cover object-top rounded-full" alt="Rahul">
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-xs">Rahul S. (Dude)</h4>
+                                    <p class="text-[11px] text-gray-500 truncate max-w-[150px]">Hey! I am at the apartment now...</p>
+                                </div>
+                            </div>
+                            <span class="text-[9px] text-[#BA7517] font-bold">12:00 PM</span>
+                        </div>
+                    </div>
+                    <!-- Bottom nav -->
+                    <nav class="bg-white border-t border-gray-100 py-2 px-6 flex justify-between items-center shrink-0">
+                        <button onclick="goToScreen('home')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">explore</span>
+                            <span class="text-[9px] font-medium mt-0.5">Explore</span>
+                        </button>
+                        <button onclick="goToScreen('bountyWaiting')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">assignment</span>
+                            <span class="text-[9px] font-medium mt-0.5">My Bounties</span>
+                        </button>
+                        <button onclick="goToScreen('messagesList')" class="flex flex-col items-center text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">chat</span>
+                            <span class="text-[9px] font-bold mt-0.5">Messages</span>
+                        </button>
+                        <button onclick="goToScreen('profileEdit')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">person</span>
+                            <span class="text-[9px] font-medium mt-0.5">Profile</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- SCREEN: Edit Profile Settings -->
+                <div data-screen="profileEdit" class="phone-screen overflow-hidden bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Top App Bar -->
+                    <div class="bg-white px-4 pt-8 pb-3 border-b border-gray-100 shrink-0">
+                        <h3 class="text-sm font-bold text-gray-900">My Profile</h3>
+                    </div>
+                    <!-- Profile Scrollable Body -->
+                    <div class="flex-1 overflow-y-auto p-4 space-y-4 min-h-0">
+                            <div class="flex items-center space-x-3 bg-white p-4 rounded-xl border border-gray-100">
+                                <span id="profile-initials" class="w-12 h-12 rounded-full bg-[#18181b]/10 flex items-center justify-center font-bold text-[#18181b] text-base">AK</span>
+                                <div>
+                                    <h4 id="profile-display-name" class="font-bold text-gray-900 text-sm">Abhishek Kumar</h4>
+                                    <p id="profile-display-phone" class="text-[11px] text-gray-500">Student Relocation Mode</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Options list -->
+                            <div class="bg-white rounded-xl border border-gray-100 overflow-hidden text-xs">
+                                <button onclick="goToScreen('savedStays')" class="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50 border-b border-gray-50">
+                                    <span class="flex items-center text-gray-700 font-semibold"><span class="material-symbols-outlined mr-2 text-gray-400 text-[18px]">favorite</span> Saved Stays Log</span>
+                                    <span class="material-symbols-outlined text-[16px] text-gray-400">chevron_right</span>
+                                </button>
+                                <button onclick="goToScreen('notifications')" class="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50 border-b border-gray-50">
+                                    <span class="flex items-center text-gray-700 font-semibold"><span class="material-symbols-outlined mr-2 text-gray-400 text-[18px]">notifications</span> Notifications list</span>
+                                    <span class="material-symbols-outlined text-[16px] text-gray-400">chevron_right</span>
+                                </button>
+                                <button onclick="handleLogout()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50 text-red-500">
+                                    <span class="flex items-center font-semibold"><span class="material-symbols-outlined mr-2 text-[18px]">logout</span> Log Out Account</span>
+                                </button>
+                            </div>
+
+                            <!-- FAQ Section -->
+                            <div class="bg-white rounded-xl border border-gray-100 p-4 space-y-3">
+                                <h4 class="font-bold text-[10px] text-gray-900 uppercase tracking-wider flex items-center"><span class="material-symbols-outlined mr-1.5 text-[#BA7517] text-[16px]">help</span> Frequently Asked Questions</h4>
+                                
+                                <div class="text-[11px] divide-y divide-gray-100">
+                                    <!-- FAQ 1 -->
+                                    <div class="faq-item py-2.5">
+                                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180'); this.classList.toggle('text-[#BA7517]')" class="w-full flex items-center justify-between text-left font-bold text-gray-700 focus:outline-none transition-colors">
+                                            <span>What is a goTABb Bounty?</span>
+                                            <span class="material-symbols-outlined faq-icon text-[16px] text-gray-400 transition-transform">expand_more</span>
+                                        </button>
+                                        <div class="hidden mt-2 text-gray-500 leading-relaxed pl-0.5">
+                                            A bounty is a verification request. You post a listing's location, and a verified "Dude" visits the site to cross-check amenities, take real-time photos, and stream live video of the property.
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- FAQ 2 -->
+                                    <div class="faq-item py-2.5">
+                                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180'); this.classList.toggle('text-[#BA7517]')" class="w-full flex items-center justify-between text-left font-bold text-gray-700 focus:outline-none transition-colors">
+                                            <span>How much does verification cost?</span>
+                                            <span class="material-symbols-outlined faq-icon text-[16px] text-gray-400 transition-transform">expand_more</span>
+                                        </button>
+                                        <div class="hidden mt-2 text-gray-500 leading-relaxed pl-0.5">
+                                            Verification costs start at ₹499 depending on the location distance, target stay size (PG room vs 3BHK flat), and custom checklist parameters.
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- FAQ 3 -->
+                                    <div class="faq-item py-2.5">
+                                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180'); this.classList.toggle('text-[#BA7517]')" class="w-full flex items-center justify-between text-left font-bold text-gray-700 focus:outline-none transition-colors">
+                                            <span>How is a "Dude" assigned?</span>
+                                            <span class="material-symbols-outlined faq-icon text-[16px] text-gray-400 transition-transform">expand_more</span>
+                                        </button>
+                                        <div class="hidden mt-2 text-gray-500 leading-relaxed pl-0.5">
+                                            Once your bounty is posted, goTABb matches the request with verified local Dudes in the property's immediate vicinity for instant dispatch.
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- FAQ 4 -->
+                                    <div class="faq-item py-2.5">
+                                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180'); this.classList.toggle('text-[#BA7517]')" class="w-full flex items-center justify-between text-left font-bold text-gray-700 focus:outline-none transition-colors">
+                                            <span>What is checked during a visit?</span>
+                                            <span class="material-symbols-outlined faq-icon text-[16px] text-gray-400 transition-transform">expand_more</span>
+                                        </button>
+                                        <div class="hidden mt-2 text-gray-500 leading-relaxed pl-0.5">
+                                            A standard report covers cellular signal strength, lock/door safety, plumbing pressure, electrical appliances, wardrobe space, and neighborhood noise levels.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <!-- Bottom nav -->
+                    <nav class="bg-white border-t border-gray-100 py-2 px-6 flex justify-between items-center shrink-0">
+                        <button onclick="goToScreen('home')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">explore</span>
+                            <span class="text-[9px] font-medium mt-0.5">Explore</span>
+                        </button>
+                        <button onclick="goToScreen('bountyWaiting')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">assignment</span>
+                            <span class="text-[9px] font-medium mt-0.5">My Bounties</span>
+                        </button>
+                        <button onclick="goToScreen('messagesList')" class="flex flex-col items-center text-gray-400 hover:text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">chat</span>
+                            <span class="text-[9px] font-medium mt-0.5">Messages</span>
+                        </button>
+                        <button onclick="goToScreen('profileEdit')" class="flex flex-col items-center text-[#18181b]">
+                            <span class="material-symbols-outlined text-[22px]">person</span>
+                            <span class="text-[9px] font-bold mt-0.5">Profile</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- SCREEN: Saved Stays List -->
+                <div data-screen="savedStays" class="phone-screen overflow-hidden bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Top App Bar -->
+                    <div class="bg-white px-4 pt-8 pb-3 border-b border-gray-100 flex items-center space-x-2 shrink-0">
+                        <button onclick="goToScreen('profileEdit')" class="text-gray-400 hover:text-gray-600"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                        <h3 class="text-sm font-bold text-gray-900">Saved Stays Log</h3>
+                    </div>
+                    <!-- Saved Stays Scroll Container -->
+                    <div class="flex-1 overflow-y-auto p-4 min-h-0" id="saved-list-container">
+                        <!-- Dynamic Content Rendered by app.js -->
+                    </div>
+                </div>
+
+                <!-- SCREEN: Notification Center -->
+                <div data-screen="notifications" class="phone-screen overflow-hidden bg-background text-gray-900 flex flex-col justify-between hidden">
+                    <!-- Top App Bar -->
+                    <div class="bg-white px-4 pt-8 pb-3 border-b border-gray-100 flex items-center space-x-2 shrink-0">
+                        <button onclick="goToScreen('home')" class="text-gray-400 hover:text-gray-600"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                        <h3 class="text-sm font-bold text-gray-900">Notification Alerts</h3>
+                    </div>
+                    <!-- Notifications Scroll Container -->
+                    <div id="notifications-list-container" class="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
+                        <div onclick="goToScreen('chat')" class="bg-white rounded-xl p-3 border border-gray-100 flex space-x-3 items-start cursor-pointer hover:bg-gray-50">
+                            <span class="w-8 h-8 rounded-full bg-[#BA7517]/10 text-[#BA7517] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">chat</span></span>
+                            <div class="space-y-0.5">
+                                <h5 class="text-xs font-bold text-gray-800">New Message from Dude Rahul</h5>
+                                <p class="text-[10px] text-gray-400">"Hey! I am at the apartment now. Plumbing looks good but there..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: Photo Gallery Viewer -->
+                <div data-screen="photoGallery" class="phone-screen bg-black text-white p-6 flex flex-col justify-between hidden">
+                    <div class="flex items-center justify-between pt-6">
+                        <button onclick="goToScreen('dudeReport')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+                        <span class="text-xs font-semibold text-white/80">Photo 1 of 3</span>
+                        <div class="w-8"></div>
+                    </div>
+                    <div class="my-auto h-[60%] flex items-center justify-center bg-gray-950 rounded-2xl overflow-hidden border border-white/5">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" class="w-full object-contain">
+                    </div>
+                    <div class="text-center text-xs text-white/60 mb-8">Living Room verification. Note: Flooring checked and scratch-free.</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: Simulated Actions and Specifications -->
+        <aside class="w-[300px] border-l border-white/5 bg-[#0f1015]/60 overflow-y-auto simulator-shell-layout p-5 z-20 space-y-6 flex flex-col">
+            <!-- Screen Specs -->
+            <div class="space-y-3">
+                <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest flex items-center">
+                    <span class="material-symbols-outlined text-[14px] mr-1.5">design_services</span> Design Specifications
+                </h2>
+                <div class="glass-panel p-4 rounded-xl space-y-3 text-xs border border-white/5">
+                    <h3 id="desc-title" class="font-bold text-[#18181b]">Splash Screen</h3>
+                    <p id="desc-content" class="text-gray-400 leading-relaxed text-[11px]">The opening splash screen displays the premium goTABb branding with a subtle gradient animation and floating ambient logo.</p>
+                </div>
+            </div>
+
+            <!-- Contextual Flow helper -->
+            <div class="space-y-3">
+                <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest flex items-center">
+                    <span class="material-symbols-outlined text-[14px] mr-1.5">help</span> Interactive Flow Tips
+                </h2>
+                <div class="glass-panel p-4 rounded-xl border border-white/5 text-[11px] text-[#BA7517] leading-relaxed bg-[#BA7517]/5">
+                    <p id="flow-tip">Wait 2.5 seconds or click the Skip/Next controls in the left panel to move directly into onboarding.</p>
+                </div>
+            </div>
+
+            <!-- Simulated Events Box -->
+            <div class="space-y-3">
+                <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest flex items-center">
+                    <span class="material-symbols-outlined text-[14px] mr-1.5">settings_suggest</span> Trigger Simulated Actions
+                </h2>
+                <div class="glass-panel p-4 rounded-xl space-y-2.5 border border-white/5 text-xs">
+                    <p class="text-[10px] text-gray-500 mb-1">Simulate live async changes in the user flow:</p>
+                    <button id="event-assign-dude" class="w-full py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg font-semibold border border-white/5 transition-all text-left px-3 flex items-center">
+                        <span class="material-symbols-outlined mr-2 text-[16px] text-[#BA7517]">person_add</span>
+                        Assign Dude (Rahul S.)
+                    </button>
+                    <button id="event-move-dude" class="w-full py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg font-semibold border border-white/5 transition-all text-left px-3 flex items-center">
+                        <span class="material-symbols-outlined mr-2 text-[16px] text-[#BA7517]">motorcycle</span>
+                        Start Moving (Auto-drive)
+                    </button>
+                    <button id="event-simulate-msg" class="w-full py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg font-semibold border border-white/5 transition-all text-left px-3 flex items-center">
+                        <span class="material-symbols-outlined mr-2 text-[16px] text-[#BA7517]">chat</span>
+                        Simulate Tap Inspection Alert
+                    </button>
+                </div>
+            </div>
+
+            <!-- Brand Palettes Info -->
+            <div class="space-y-3 mt-auto">
+                <h2 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">goTABb Design Palette</h2>
+                <div class="flex space-x-2">
+                    <div class="flex-1 flex flex-col items-center">
+                        <span class="w-6 h-6 rounded bg-[#18181b] border border-white/10"></span>
+                        <span class="text-[9px] text-gray-500 mt-1 font-mono">#18181b</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                        <span class="w-6 h-6 rounded bg-[#BA7517] border border-white/10"></span>
+                        <span class="text-[9px] text-gray-500 mt-1 font-mono">#BA7517</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                        <span class="w-6 h-6 rounded bg-[#F9F9F7] border border-white/10"></span>
+                        <span class="text-[9px] text-gray-500 mt-1 font-mono">#F9F9F7</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Core Javascript Code -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="api.js"></script>
+    <script src="socket.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

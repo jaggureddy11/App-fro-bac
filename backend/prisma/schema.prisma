@@ -1,0 +1,359 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SEEKER
+  DUDE
+  OWNER
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum PropertyType {
+  PG
+  FLAT
+}
+
+enum BountyStatus {
+  PENDING_PAYMENT
+  OPEN
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  DISPUTED
+  CANCELLED
+  NO_DUDES_AVAILABLE
+}
+
+enum TransactionType {
+  DEPOSIT
+  PAYOUT
+  FEE
+  REFUND
+  WITHDRAWAL
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  VIDEO
+  LOCATION
+  REPORT
+  SYSTEM
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+}
+
+enum DisputeResolution {
+  RELEASE_TO_DUDE
+  REFUND_TO_SEEKER
+  SPLIT
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  TRIPLE
+  STUDIO
+  ONE_RK
+  ONE_BHK
+  TWO_BHK
+  THREE_BHK
+}
+
+enum FurnishingType {
+  UNFURNISHED
+  SEMI_FURNISHED
+  FULLY_FURNISHED
+}
+
+enum UrgencyLevel {
+  ASAP
+  THIS_WEEK
+  FLEXIBLE
+}
+
+enum NotificationType {
+  BOUNTY_POSTED
+  BOUNTY_PING
+  BOUNTY_ACCEPTED
+  BOUNTY_TAKEN
+  TASK_COMPLETE
+  PAYMENT_RELEASED
+  DISPUTE_RAISED
+  DISPUTE_RESOLVED
+  DUDE_VERIFIED
+  NEW_MESSAGE
+  GENERAL
+}
+
+model User {
+  id              String           @id @default(uuid())
+  phone           String           @unique
+  email           String?          @unique
+  fullName        String?
+  city            String?
+  avatarUrl       String?
+  role            Role             @default(SEEKER)
+  isActive        Boolean          @default(true)
+  fcmToken        String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  dudeProfile     DudeProfile?
+  bankDetails     BankDetails?
+  seekerBounties  Bounty[]         @relation("SeekerBounties")
+  dudeBounties    Bounty[]         @relation("DudeBounties")
+  sentMessages    Message[]
+  raisedDisputes  Dispute[]        @relation("DisputeRaiser")
+  givenReviews    Review[]         @relation("Reviewer")
+  receivedReviews Review[]         @relation("Reviewee")
+  transactions    Transaction[]
+  notifications   Notification[]
+  savedStays      SavedStay[]
+  properties      Property[]
+  reports         PropertyReport[]
+
+  @@index([phone])
+  @@map("users")
+}
+
+model DudeProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  aadhaarHash        String?
+  verificationStatus VerificationStatus @default(PENDING)
+  adminNotes         String?
+  areasCoviered      String[]           @default([])
+  rating             Float              @default(0)
+  totalTasks         Int                @default(0)
+  verifiedAt         DateTime?
+  createdAt          DateTime           @default(now())
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("dude_profiles")
+}
+
+model BankDetails {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  upiId         String?
+  accountNumber String?
+  ifsc          String?
+  bankName      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("bank_details")
+}
+
+model Property {
+  id            String           @id @default(uuid())
+  ownerId       String
+  type          PropertyType
+  name          String
+  address       String
+  area          String
+  city          String
+  lat           Float
+  lng           Float
+  rentMin       Int
+  rentMax       Int
+  deposit       Int?
+  roomTypes     RoomType[]
+  furnishing    FurnishingType?
+  amenities     String[]         @default([])
+  photos        String[]         @default([])
+  isVerified    Boolean          @default(false)
+  lastScoutedAt DateTime?
+  isActive      Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  owner         User             @relation(fields: [ownerId], references: [id])
+  reports       PropertyReport[]
+  saves         SavedStay[]
+
+  @@index([city, lat, lng])
+  @@map("properties")
+}
+
+model PropertyReport {
+  id           String   @id @default(uuid())
+  propertyId   String
+  dudeId       String
+  wifiSpeed    Float?
+  cleanliness  Float?
+  foodQuality  Float?
+  safety       Float?
+  noiseLevel   Float?
+  naturalLight Float?
+  waterSupply  Float?
+  notes        String?
+  photos       String[] @default([])
+  visitedAt    DateTime @default(now())
+  property     Property @relation(fields: [propertyId], references: [id])
+  dude         User     @relation(fields: [dudeId], references: [id])
+
+  @@index([propertyId, visitedAt])
+  @@map("property_reports")
+}
+
+model SavedStay {
+  id         String   @id @default(uuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@map("saved_stays")
+}
+
+model Bounty {
+  id           String          @id @default(uuid())
+  seekerId     String
+  dudeId       String?
+  type         PropertyType
+  address      String
+  area         String
+  city         String
+  lat          Float
+  lng          Float
+  budgetMin    Int
+  budgetMax    Int
+  depositMax   Int?
+  roomTypes    RoomType[]
+  furnishing   FurnishingType?
+  amenities    String[]        @default([])
+  genderPref   String?
+  urgency      UrgencyLevel    @default(THIS_WEEK)
+  moveInDate   DateTime?
+  notes        String?
+  fee          Int
+  status       BountyStatus    @default(PENDING_PAYMENT)
+  escrowTxId   String?
+  createdAt    DateTime        @default(now())
+  acceptedAt   DateTime?
+  completedAt  DateTime?
+  releasedAt   DateTime?
+  updatedAt    DateTime        @updatedAt
+  seeker       User            @relation("SeekerBounties", fields: [seekerId], references: [id])
+  dude         User?           @relation("DudeBounties", fields: [dudeId], references: [id])
+  messages     Message[]
+  transactions Transaction[]
+  dispute      Dispute?
+  review       Review?
+
+  @@index([seekerId])
+  @@index([dudeId])
+  @@index([status])
+  @@index([city, status])
+  @@map("bounties")
+}
+
+model Message {
+  id        String      @id @default(uuid())
+  bountyId  String
+  senderId  String
+  content   String?
+  mediaUrl  String?
+  mediaType MessageType @default(TEXT)
+  lat       Float?
+  lng       Float?
+  createdAt DateTime    @default(now())
+  bounty    Bounty      @relation(fields: [bountyId], references: [id], onDelete: Cascade)
+  sender    User        @relation(fields: [senderId], references: [id])
+
+  @@index([bountyId, createdAt])
+  @@map("messages")
+}
+
+model Transaction {
+  id                String            @id @default(uuid())
+  bountyId          String
+  userId            String
+  type              TransactionType
+  amount            Int
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpayPayoutId  String?
+  status            TransactionStatus @default(PENDING)
+  notes             String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  bounty            Bounty            @relation(fields: [bountyId], references: [id])
+  user              User              @relation(fields: [userId], references: [id])
+
+  @@index([bountyId])
+  @@index([userId])
+  @@map("transactions")
+}
+
+model Dispute {
+  id         String             @id @default(uuid())
+  bountyId   String             @unique
+  raisedById String
+  reason     String
+  status     DisputeStatus      @default(OPEN)
+  adminNotes String?
+  resolution DisputeResolution?
+  resolvedAt DateTime?
+  createdAt  DateTime           @default(now())
+  bounty     Bounty             @relation(fields: [bountyId], references: [id])
+  raisedBy   User               @relation("DisputeRaiser", fields: [raisedById], references: [id])
+
+  @@map("disputes")
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  bountyId   String   @unique
+  reviewerId String
+  revieweeId String
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+  bounty     Bounty   @relation(fields: [bountyId], references: [id])
+  reviewer   User     @relation("Reviewer", fields: [reviewerId], references: [id])
+  reviewee   User     @relation("Reviewee", fields: [revieweeId], references: [id])
+
+  @@map("reviews")
+}
+
+model Notification {
+  id     String           @id @default(uuid())
+  userId String
+  type   NotificationType
+  title  String
+  body   String
+  data   Json?
+  isRead Boolean          @default(false)
+  sentAt DateTime         @default(now())
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, sentAt])
+  @@map("notifications")
+}
